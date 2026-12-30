@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Configurations>Debug;Release</Configurations>
+		<!--Information for publishing on PDX mods-->
+		<PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+	</PropertyGroup>
+
+	<!--Imports must be after PropertyGroup block-->
+	<Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props" />
+	<Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets" />
+
+	<!--The game is made for Windows only (Linux players run that version through Proton), so build for Windows only.-->
+	<Target Name="WindowsOnly" AfterTargets="ModPostProcessorConfig">
+		<PropertyGroup>
+			<ModPostProcessorArgs>$(ModPostProcessorArgs.Replace(' -p macOS -p Linux', ''))</ModPostProcessorArgs>
+		</PropertyGroup>
+	</Target>
+
+	<!--Add -p:Quiet=true for the copy that goes to the community: no log.-->
+	<PropertyGroup Condition="'$(Quiet)'=='true'">
+		<DefineConstants>$(DefineConstants);QUIET</DefineConstants>
+	</PropertyGroup>
+	<!--Debug symbols are of no use to players.-->
+	<Target Name="DropSymbols" AfterTargets="DeployWIP" Condition="'$(Quiet)'=='true'">
+		<ItemGroup>
+			<SymbolFiles Include="$(DeployDir)\*.pdb" />
+		</ItemGroup>
+		<Delete Files="@(SymbolFiles)" />
+	</Target>
+	<!--Switching between the two must compile again, or the previous one gets installed.-->
+	<Target Name="NoteFlavour" BeforeTargets="CoreCompile">
+		<WriteLinesToFile File="$(BaseIntermediateOutputPath)flavour.txt" Lines="Quiet=$(Quiet)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<CustomAdditionalCompileInputs Include="$(BaseIntermediateOutputPath)flavour.txt" />
+		</ItemGroup>
+	</Target>
+
+	<ItemGroup>
+		<Reference Include="Game"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Core"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Logging"><Private>false</Private></Reference>
+		<Reference Include="Colossal.IO.AssetDatabase"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Localization"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.CoreModule"><Private>false</Private></Reference>
+		<Reference Include="Unity.Burst"><Private>false</Private></Reference>
+		<Reference Include="Unity.Collections"><Private>false</Private></Reference>
+		<Reference Include="Unity.Entities"><Private>false</Private></Reference>
+		<Reference Include="Unity.Mathematics"><Private>false</Private></Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Update="System"><Private>false</Private></Reference>
+		<Reference Update="System.Core"><Private>false</Private></Reference>
+		<Reference Update="System.Data"><Private>false</Private></Reference>
+	</ItemGroup>
+
+</Project>
