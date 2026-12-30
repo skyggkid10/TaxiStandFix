@@ -1,0 +1,56 @@
+<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<ModId Value="175323" />
+	<DisplayName Value="Taxi Stand Crowd Fix" />
+	<ShortDescription Value="Fixes a problem in game version 1.7: citizens crowding and circling at taxi stands. 修复 1.7 版本中行人在出租车招呼站来回打转、挤成一团的问题。" />
+	<LongDescription>
+## The problem
+Citizens crowd around taxi stands and keep walking back and forth. They do not want a taxi: the game treats the stand as a place for a short leisure stop, sends passers-by there, and they end up searching for a route over and over.
+
+## What this mod does
+- Removes taxi stands from the list of leisure spots, so nobody is sent there for leisure.
+- Lets citizens who were already on their way go on to their real destination.
+
+Citizens who want a taxi still wait at the stand as usual. Other leisure spots are not touched.
+
+## Good to know
+- One switch in the options, "Enable mod", which you can turn on or off at any time.
+- The mod adds no data of its own to your save. You can remove it at any time.
+- All taxi stands are covered, whatever their style.
+- Tested on game version 1.7.0f1. We saw this problem in most of our cities. In one badly affected city the frame rate also went up. Feedback is welcome.
+
+## 问题
+行人在出租车招呼站旁挤成一团、来回走动。他们并不是要打车：游戏把招呼站当成顺路休闲的地点，把路过的人派过去，结果他们一直在重新找路。
+
+## 本模组的作用
+- 把招呼站从休闲地点清单里移除，不再派人过去。
+- 让已经在前往招呼站的人改回原本的目的地。
+
+真正要打车的人照常在招呼站等车，其他休闲地点不受影响。
+
+## 说明
+- 选项里只有一个“启用模组”开关，随时可以切换。
+- 不会在存档里留下本模组的数据，可以随时移除。
+- 所有样式的招呼站都适用。
+- 已在游戏版本 1.7.0f1 上测试。我们的大多数城市都出现过这个问题，其中一座问题严重的城市修复后帧数也有回升。欢迎反馈。
+
+## 問題
+行人在計程車招呼站旁擠成一團、來回走動。他們並不是要搭車：遊戲把招呼站當成順路休閒的地點，把路過的人派過去，結果他們一直在重新找路。
+
+## 本模組的作用
+- 把招呼站從休閒地點清單裡移除，不再派人過去。
+- 讓已經在前往招呼站的人改回原本的目的地。
+
+真正要搭計程車的人照常在招呼站等車，其他休閒地點不受影響。
+
+## 說明
+- 選項裡只有一個「啟用模組」開關，隨時可以切換。
+- 不會在存檔裡留下本模組的資料，可以隨時移除。
+- 所有樣式的招呼站都適用。
+- 已在遊戲版本 1.7.0f1 上測試。我們的大多數城市都出現過這個問題，其中一座問題嚴重的城市修復後幀數也有回升。歡迎回饋。
+	</LongDescription>
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<ModVersion Value="1.0" />
+	<GameVersion Value="1.7.*" />
+	<ChangeLog Value="First release." />
+</Publish>
